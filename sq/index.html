@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../style.css?v=6">
+    <title>Kryefaqja - Ansambli Vatra</title>
+</head>
+<body>
+
+<nav>
+    <a href="index.html" class="logo">ANSAMBLI VATRA</a>
+
+    <button class="menu-toggle" id="mobile-menu" aria-label="Hap menynë" aria-expanded="false" aria-controls="main-nav">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+    </button>
+
+    <ul id="main-nav">
+        <li><a href="index.html">KRYEFAQJA</a></li>
+        <li><a href="history.html">HISTORIA</a></li>
+        <li><a href="gallery.html">GALERIA</a></li>
+        <li><a href="registration.html">REGJISTRIMI</a></li>
+        <li><a href="contact.html">REZERVIMI</a></li>
+        <li class="lang-switch">
+            <a href="../fr/index.html">FR</a> |
+            <a href="index.html" style="font-weight:bold; opacity:1;">SQ</a>
+        </li>
+    </ul>
+</nav>
+<div class="menu-overlay" id="menu-overlay"></div>
+
+<!-- HERO -->
+<section class="home-hero">
+    <div class="hero-bg-image" role="img" aria-label="Ansambli Vatra në shfaqje"></div>
+    <div class="hero-blur-overlay"></div>
+    <div class="hero-content">
+        <span class="hero-eyebrow">Bruksel — Belgjikë — që nga 2004</span>
+        <h1>
+            <span class="title-white">ANSAMBLI</span>
+            <span class="title-red">VATRA</span>
+        </h1>
+        <p class="hero-subtitle">Një ansambël i vallëzimit shqiptar me bazë në Bruksel</p>
+    </div>
+    <div class="hero-scroll">
+        <span>Zbuloni</span>
+    </div>
+</section>
+
+<!-- KUSH JEMI NE -->
+<section class="about-section-red">
+    <div class="content-wrapper">
+        <div class="text-box-white reveal-left">
+            <span class="subtitle-gold">Zbuloni Vatra</span>
+            <h2>Kush jemi ne?</h2>
+            <p>Ansambli Vatra është shumë më tepër se një grup vallëzimi. I lindur nga vullneti i atdhetarëve të përkushtuar, qendra jonë kulturore është bërë pika kryesore e takimit të komunitetit shqiptar të Brukselit — një copë e vërtetë atdheu larg trojeve të veta.</p>
+        </div>
+        <div class="image-box reveal-right">
+            <img src="../images/pdp.jpeg" alt="Anëtarët e Ansamblit Vatra në kostum tradicional">
+        </div>
+    </div>
+</section>
+
+<!-- AKTIVITETET -->
+<section class="activities-section">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-tag">Çfarë bëjmë</span>
+            <h2 class="center-title">Programi ynë</h2>
+            <p class="section-subtitle">Aktivitete për të gjithë komunitetin, nga vallëzimi te gjuha</p>
+        </div>
+        <div class="activities-grid stagger-children">
+            <div class="activity-card">
+                <span class="icon" aria-hidden="true">💃</span>
+                <h3>Mësime Vallëzimi</h3>
+                <p>Provë javore për të gjitha nivelet, nga fillestari deri te i avancuari. Zbuloni vallet tradicionale shqiptare.</p>
+            </div>
+            <div class="activity-card">
+                <span class="icon" aria-hidden="true">🎭</span>
+                <h3>Shfaqje</h3>
+                <p>Pjesëmarrje në festivale ndërkombëtare dhe ngjarje kulturore në mbarë Evropën.</p>
+            </div>
+            <div class="activity-card">
+                <span class="icon" aria-hidden="true">🇦🇱</span>
+                <h3>Kulturë & Gjuhë</h3>
+                <p>Përcjellja e traditave, kostumeve dhe vlerave të trashëgimisë sonë. Shkolla e gjuhës shqipe për brezat e rinj.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- KONTAKT -->
+<section class="contact-section">
+    <div class="contact-container">
+        <div class="contact-text reveal-left">
+            <h2>Na kontaktoni</h2>
+            <p>Keni një pyetje për oraret apo për shfaqjet tona? Na dërgoni një mesazh!</p>
+            <div class="contact-details">
+                <p><span aria-hidden="true">📍</span> Bruksel, Belgjikë</p>
+                <p><span aria-hidden="true">📧</span> info@vatra.be</p>
+                <p><span aria-hidden="true">📞</span> +32 XXX XX XX XX</p>
+            </div>
+        </div>
+        <form class="contact-form reveal-right">
+            <label for="contact-name" style="position:absolute;left:-9999px;">Emri juaj</label>
+            <input id="contact-name" type="text" name="name" placeholder="Emri juaj" required>
+
+            <label for="contact-email" style="position:absolute;left:-9999px;">Email-i juaj</label>
+            <input id="contact-email" type="email" name="email" placeholder="Email-i juaj" required>
+
+            <label for="contact-message" style="position:absolute;left:-9999px;">Mesazhi juaj</label>
+            <textarea id="contact-message" name="message" placeholder="Mesazhi juaj..." rows="5" required></textarea>
+
+            <button type="submit" class="btn-submit"><span>Dërgo</span></button>
+        </form>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-container">
+        <div class="footer-info">
+            <h3>ANSAMBLI VATRA</h3>
+            <p>Bruksel, Belgjikë</p>
+            <p>Email: info@vatra.be</p>
+        </div>
+        <div class="footer-links">
+            <h4>Navigimi</h4>
+            <ul>
+                <li><a href="index.html">Kryefaqja</a></li>
+                <li><a href="history.html">Historia</a></li>
+                <li><a href="gallery.html">Galeria</a></li>
+                <li><a href="registration.html">Regjistrimi</a></li>
+                <li><a href="contact.html">Rezervimi</a></li>
+            </ul>
+        </div>
+        <div class="footer-social">
+            <h4>Na ndiqni</h4>
+            <div class="social-icons">
+                <a href="#" aria-label="Facebook">FB</a>
+                <a href="#" aria-label="Instagram">IG</a>
+                <a href="#" aria-label="YouTube">YT</a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 Ansambli Vatra — Të gjitha të drejtat e rezervuara</p>
+        <p>Bruksel, Belgjikë</p>
+    </div>
+</footer>
+
+<script>
+let lastScrollY = window.scrollY;
+const nav = document.querySelector('nav');
+window.addEventListener('scroll', () => {
+    if (window.scrollY < 80) nav.classList.remove('nav-hidden');
+    else if (window.scrollY > lastScrollY) nav.classList.add('nav-hidden');
+    else nav.classList.remove('nav-hidden');
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+    lastScrollY = window.scrollY;
+});
+
+document.addEventListener('DOMContentLoaded', function() {
+    const menuBtn = document.getElementById('mobile-menu');
+    const navList = document.getElementById('main-nav');
+    const overlay = document.getElementById('menu-overlay');
+
+    function closeMenu() {
+        menuBtn.classList.remove('active');
+        navList.classList.remove('active');
+        overlay.classList.remove('active');
+        document.body.classList.remove('menu-open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.setAttribute('aria-label', 'Hap menynë');
+    }
+    function openMenu() {
+        menuBtn.classList.add('active');
+        navList.classList.add('active');
+        overlay.classList.add('active');
+        document.body.classList.add('menu-open');
+        menuBtn.setAttribute('aria-expanded', 'true');
+        menuBtn.setAttribute('aria-label', 'Mbyll menynë');
+    }
+
+    if (menuBtn && navList) {
+        menuBtn.addEventListener('click', e => {
+            e.stopPropagation();
+            navList.classList.contains('active') ? closeMenu() : openMenu();
+        });
+    }
+    if (overlay) overlay.addEventListener('click', closeMenu);
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && navList.classList.contains('active')) closeMenu();
+    });
+});
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => { if (el.isIntersecting) el.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .stagger-children').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

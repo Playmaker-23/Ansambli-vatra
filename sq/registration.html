@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../style.css?v=6">
+    <title>Regjistrimi - Ansambli Vatra</title>
+</head>
+<body class="bg-red">
+
+<nav>
+    <a href="index.html" class="logo">ANSAMBLI VATRA</a>
+
+    <button class="menu-toggle" id="mobile-menu" aria-label="Hap menynë" aria-expanded="false" aria-controls="main-nav">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+    </button>
+
+    <ul id="main-nav">
+        <li><a href="index.html">KRYEFAQJA</a></li>
+        <li><a href="history.html">HISTORIA</a></li>
+        <li><a href="gallery.html">GALERIA</a></li>
+        <li><a href="registration.html">REGJISTRIMI</a></li>
+        <li><a href="contact.html">REZERVIMI</a></li>
+        <li class="lang-switch">
+            <a href="../fr/registration.html">FR</a> |
+            <a href="registration.html" style="font-weight:bold; opacity:1;">SQ</a>
+        </li>
+    </ul>
+</nav>
+<div class="menu-overlay" id="menu-overlay"></div>
+
+<section class="reservation-section">
+    <div class="container">
+        <h1 class="form-title anim-up">Regjistrimi</h1>
+
+        <form class="booking-form anim-up delay-2">
+            <div class="form-grid">
+
+                <div class="form-group span-2">
+                    <label for="course_type">Lloji i regjistrimit</label>
+                    <select id="course_type" name="course_type" class="pro-input" required>
+                        <option value="" disabled selected>Zgjidhni kursin tuaj</option>
+                        <option value="danse">Kurs Vallëzimi</option>
+                        <option value="langue">Shkolla e Gjuhës Shqipe</option>
+                        <option value="les_deux">Të dyja (Vallëzim & Gjuhë)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="firstname">Emri i nxënësit</label>
+                    <input id="firstname" type="text" name="firstname" placeholder="Emri" required>
+                </div>
+                <div class="form-group">
+                    <label for="lastname">Mbiemri</label>
+                    <input id="lastname" type="text" name="lastname" placeholder="Mbiemri" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="age">Mosha e nxënësit</label>
+                    <input id="age" type="number" name="age" placeholder="Mosha" min="3" max="99" required>
+                </div>
+                <div class="form-group">
+                    <label for="gender">Gjinia</label>
+                    <select id="gender" name="gender" required>
+                        <option value="" disabled selected>Zgjidhni</option>
+                        <option value="M">Mashkull</option>
+                        <option value="F">Femër</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Numri i telefonit</label>
+                    <input id="phone" type="tel" name="phone" placeholder="+32 ..." required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Adresa email</label>
+                    <input id="email" type="email" name="email" placeholder="email@shembull.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="parent_name">Emri i Prindit / Kujdestarit (nëse i mitur)</label>
+                    <input id="parent_name" type="text" name="parent_name" placeholder="Emri i plotë">
+                </div>
+                <div class="form-group">
+                    <label for="level">Niveli aktual</label>
+                    <select id="level" name="level" required>
+                        <option value="" disabled selected>Zgjidhni</option>
+                        <option value="debutant">Fillestar</option>
+                        <option value="intermediaire">I mesëm</option>
+                        <option value="avance">I avancuar / Ish-nxënës</option>
+                    </select>
+                </div>
+
+                <div class="button-group">
+                    <button type="submit" class="btn-submit-form"><span>Konfirmoni regjistrimin</span></button>
+                </div>
+
+            </div>
+        </form>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-container">
+        <div class="footer-info">
+            <h3>ANSAMBLI VATRA</h3>
+            <p>Bruksel, Belgjikë</p>
+            <p>Email: info@vatra.be</p>
+        </div>
+        <div class="footer-links">
+            <h4>Navigimi</h4>
+            <ul>
+                <li><a href="index.html">Kryefaqja</a></li>
+                <li><a href="history.html">Historia</a></li>
+                <li><a href="gallery.html">Galeria</a></li>
+                <li><a href="registration.html">Regjistrimi</a></li>
+                <li><a href="contact.html">Rezervimi</a></li>
+            </ul>
+        </div>
+        <div class="footer-social">
+            <h4>Na ndiqni</h4>
+            <div class="social-icons">
+                <a href="#" aria-label="Facebook">FB</a>
+                <a href="#" aria-label="Instagram">IG</a>
+                <a href="#" aria-label="YouTube">YT</a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 Ansambli Vatra — Të gjitha të drejtat e rezervuara</p>
+        <p>Bruksel, Belgjikë</p>
+    </div>
+</footer>
+
+<script>
+let lastScrollY = window.scrollY;
+const nav = document.querySelector('nav');
+window.addEventListener('scroll', () => {
+    if (window.scrollY < 80) nav.classList.remove('nav-hidden');
+    else if (window.scrollY > lastScrollY) nav.classList.add('nav-hidden');
+    else nav.classList.remove('nav-hidden');
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+    lastScrollY = window.scrollY;
+});
+
+document.addEventListener('DOMContentLoaded', function() {
+    const menuBtn = document.getElementById('mobile-menu');
+    const navList = document.getElementById('main-nav');
+    const overlay = document.getElementById('menu-overlay');
+
+    function closeMenu() {
+        menuBtn.classList.remove('active');
+        navList.classList.remove('active');
+        overlay.classList.remove('active');
+        document.body.classList.remove('menu-open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.setAttribute('aria-label', 'Hap menynë');
+    }
+    function openMenu() {
+        menuBtn.classList.add('active');
+        navList.classList.add('active');
+        overlay.classList.add('active');
+        document.body.classList.add('menu-open');
+        menuBtn.setAttribute('aria-expanded', 'true');
+        menuBtn.setAttribute('aria-label', 'Mbyll menynë');
+    }
+
+    if (menuBtn && navList) {
+        menuBtn.addEventListener('click', e => {
+            e.stopPropagation();
+            navList.classList.contains('active') ? closeMenu() : openMenu();
+        });
+    }
+    if (overlay) overlay.addEventListener('click', closeMenu);
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && navList.classList.contains('active')) closeMenu();
+    });
+});
+</script>
+
+</body>
+</html>

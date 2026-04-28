@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../style.css?v=6">
+    <title>Galerie - Ansambli Vatra</title>
+</head>
+<body class="bg-beige">
+
+<nav>
+    <a href="index.html" class="logo">ANSAMBLI VATRA</a>
+
+    <button class="menu-toggle" id="mobile-menu" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-nav">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+    </button>
+
+    <ul id="main-nav">
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="history.html">HISTOIRE</a></li>
+        <li><a href="gallery.html">GALERIE</a></li>
+        <li><a href="registration.html">INSCRIPTION</a></li>
+        <li><a href="contact.html">RESERVATION</a></li>
+        <li class="lang-switch">
+            <a href="gallery.html" style="font-weight:bold; opacity:1;">FR</a> |
+            <a href="../sq/gallery.html">SQ</a>
+        </li>
+    </ul>
+</nav>
+<div class="menu-overlay" id="menu-overlay"></div>
+
+<section class="gallery-section">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-tag">Photos & Vidéos</span>
+            <h2 class="center-title" style="color:var(--ink);">Découvrir<br><span style="color:var(--red);">Vatra</span></h2>
+        </div>
+
+        <div class="filter-buttons stagger-children" role="tablist">
+            <button class="btn-filter active" data-filter="all" type="button">Tout voir</button>
+            <button class="btn-filter" data-filter="2011-2015" type="button">2011 – 2015</button>
+            <button class="btn-filter" data-filter="2016-2020" type="button">2016 – 2020</button>
+            <button class="btn-filter" data-filter="2021-2025" type="button">2021 – 2025</button>
+        </div>
+
+        <div class="grid-2 stagger-children" id="gallery-grid">
+            <div class="info-card" data-period="2011-2015" style="min-height:240px; display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-size:1.2rem; color:var(--ink-light);">Image 1</div>
+            <div class="info-card" data-period="2016-2020" style="min-height:240px; display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-size:1.2rem; color:var(--ink-light);">Image 2</div>
+            <div class="info-card" data-period="2021-2025" style="min-height:240px; display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-size:1.2rem; color:var(--ink-light);">Image 3</div>
+            <div class="info-card" data-period="2011-2015" style="min-height:240px; display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-size:1.2rem; color:var(--ink-light);">Image 4</div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-container">
+        <div class="footer-info">
+            <h3>ANSAMBLI VATRA</h3>
+            <p>Bruxelles, Belgique</p>
+            <p>Email: info@vatra.be</p>
+        </div>
+        <div class="footer-links">
+            <h4>Navigation</h4>
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="history.html">Histoire</a></li>
+                <li><a href="gallery.html">Galerie</a></li>
+                <li><a href="registration.html">Inscription</a></li>
+                <li><a href="contact.html">Réservation</a></li>
+            </ul>
+        </div>
+        <div class="footer-social">
+            <h4>Suivez-nous</h4>
+            <div class="social-icons">
+                <a href="#" aria-label="Facebook">FB</a>
+                <a href="#" aria-label="Instagram">IG</a>
+                <a href="#" aria-label="YouTube">YT</a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 Ansambli Vatra — Tous droits réservés</p>
+        <p>Bruxelles, Belgique</p>
+    </div>
+</footer>
+
+<script>
+// Nav scroll
+let lastScrollY = window.scrollY;
+const nav = document.querySelector('nav');
+window.addEventListener('scroll', () => {
+    if (window.scrollY < 80) nav.classList.remove('nav-hidden');
+    else if (window.scrollY > lastScrollY) nav.classList.add('nav-hidden');
+    else nav.classList.remove('nav-hidden');
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+    lastScrollY = window.scrollY;
+});
+
+// Burger menu
+document.addEventListener('DOMContentLoaded', function() {
+    const menuBtn = document.getElementById('mobile-menu');
+    const navList = document.getElementById('main-nav');
+    const overlay = document.getElementById('menu-overlay');
+
+    function closeMenu() {
+        menuBtn.classList.remove('active');
+        navList.classList.remove('active');
+        overlay.classList.remove('active');
+        document.body.classList.remove('menu-open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.setAttribute('aria-label', 'Ouvrir le menu');
+    }
+    function openMenu() {
+        menuBtn.classList.add('active');
+        navList.classList.add('active');
+        overlay.classList.add('active');
+        document.body.classList.add('menu-open');
+        menuBtn.setAttribute('aria-expanded', 'true');
+        menuBtn.setAttribute('aria-label', 'Fermer le menu');
+    }
+
+    if (menuBtn && navList) {
+        menuBtn.addEventListener('click', e => {
+            e.stopPropagation();
+            navList.classList.contains('active') ? closeMenu() : openMenu();
+        });
+    }
+    if (overlay) overlay.addEventListener('click', closeMenu);
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && navList.classList.contains('active')) closeMenu();
+    });
+});
+
+// Filtres galerie (masque vraiment au lieu d'opacity)
+const filterBtns = document.querySelectorAll('.btn-filter');
+const cards = document.querySelectorAll('#gallery-grid .info-card');
+
+filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        cards.forEach(card => {
+            const show = filter === 'all' || card.dataset.period === filter;
+            card.classList.toggle('is-hidden', !show);
+        });
+    });
+});
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => { if (el.isIntersecting) el.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal, .stagger-children').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

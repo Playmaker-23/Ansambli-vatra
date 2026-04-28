@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../style.css?v=6">
+    <title>Réservation - Ansambli Vatra</title>
+</head>
+<body class="bg-red">
+
+<nav>
+    <a href="index.html" class="logo">ANSAMBLI VATRA</a>
+
+    <button class="menu-toggle" id="mobile-menu" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-nav">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+    </button>
+
+    <ul id="main-nav">
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="history.html">HISTOIRE</a></li>
+        <li><a href="gallery.html">GALERIE</a></li>
+        <li><a href="registration.html">INSCRIPTION</a></li>
+        <li><a href="contact.html">RESERVATION</a></li>
+        <li class="lang-switch">
+            <a href="contact.html" style="font-weight:bold; opacity:1;">FR</a> |
+            <a href="../sq/contact.html">SQ</a>
+        </li>
+    </ul>
+</nav>
+<div class="menu-overlay" id="menu-overlay"></div>
+
+<section class="reservation-section">
+    <div class="container">
+        <h1 class="form-title anim-up">Réservation</h1>
+
+        <form class="booking-form anim-up delay-2">
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="firstname">Prénom</label>
+                    <input id="firstname" type="text" name="firstname" placeholder="Prénom" required>
+                </div>
+                <div class="form-group">
+                    <label for="lastname">Nom de famille</label>
+                    <input id="lastname" type="text" name="lastname" placeholder="Nom" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Adresse</label>
+                    <input id="address" type="text" name="address" placeholder="Rue, numéro" required>
+                </div>
+                <div class="form-group">
+                    <label for="city">Ville</label>
+                    <input id="city" type="text" name="city" placeholder="Ville" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="origin_groom">Origine du marié</label>
+                    <input id="origin_groom" type="text" name="origin_groom" placeholder="Région / Ville">
+                </div>
+                <div class="form-group">
+                    <label for="origin_bride">Origine de la mariée</label>
+                    <input id="origin_bride" type="text" name="origin_bride" placeholder="Région / Ville">
+                </div>
+
+                <div class="form-group">
+                    <label for="contact_person">Personne de contact</label>
+                    <input id="contact_person" type="text" name="contact_person" placeholder="Nom complet" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Numéro de téléphone</label>
+                    <input id="phone" type="tel" name="phone" placeholder="+32 ..." required>
+                </div>
+
+                <div class="form-group">
+                    <label for="dj_name">Nom du DJ</label>
+                    <input id="dj_name" type="text" name="dj_name" placeholder="Nom du DJ">
+                </div>
+                <div class="form-group">
+                    <label for="wedding_address">Adresse du mariage</label>
+                    <input id="wedding_address" type="text" name="wedding_address" placeholder="Salle, adresse complète" required>
+                </div>
+
+                <div class="form-group-row">
+                    <div class="form-group">
+                        <label for="wedding_date">Date du mariage</label>
+                        <input id="wedding_date" type="date" name="wedding_date" class="pro-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="wedding_time">Heure de passage (Danse)</label>
+                        <input id="wedding_time" type="time" name="wedding_time" class="pro-input" required>
+                    </div>
+                </div>
+
+                <div class="form-group span-2">
+                    <label for="dance_planned">Danse des mariés prévue ?</label>
+                    <select id="dance_planned" name="dance_planned" required>
+                        <option value="" disabled selected>Choisissez</option>
+                        <option value="oui">Oui</option>
+                        <option value="non">Non</option>
+                    </select>
+                </div>
+
+                <div class="button-group">
+                    <button type="submit" class="btn-submit-form"><span>Envoyer la demande</span></button>
+                </div>
+
+            </div>
+        </form>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-container">
+        <div class="footer-info">
+            <h3>ANSAMBLI VATRA</h3>
+            <p>Bruxelles, Belgique</p>
+            <p>Email: info@vatra.be</p>
+        </div>
+        <div class="footer-links">
+            <h4>Navigation</h4>
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="history.html">Histoire</a></li>
+                <li><a href="gallery.html">Galerie</a></li>
+                <li><a href="registration.html">Inscription</a></li>
+                <li><a href="contact.html">Réservation</a></li>
+            </ul>
+        </div>
+        <div class="footer-social">
+            <h4>Suivez-nous</h4>
+            <div class="social-icons">
+                <a href="#" aria-label="Facebook">FB</a>
+                <a href="#" aria-label="Instagram">IG</a>
+                <a href="#" aria-label="YouTube">YT</a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 Ansambli Vatra — Tous droits réservés</p>
+        <p>Bruxelles, Belgique</p>
+    </div>
+</footer>
+
+<script>
+// Nav scroll
+let lastScrollY = window.scrollY;
+const nav = document.querySelector('nav');
+window.addEventListener('scroll', () => {
+    if (window.scrollY < 80) nav.classList.remove('nav-hidden');
+    else if (window.scrollY > lastScrollY) nav.classList.add('nav-hidden');
+    else nav.classList.remove('nav-hidden');
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+    lastScrollY = window.scrollY;
+});
+
+// Burger menu
+document.addEventListener('DOMContentLoaded', function() {
+    const menuBtn = document.getElementById('mobile-menu');
+    const navList = document.getElementById('main-nav');
+    const overlay = document.getElementById('menu-overlay');
+
+    function closeMenu() {
+        menuBtn.classList.remove('active');
+        navList.classList.remove('active');
+        overlay.classList.remove('active');
+        document.body.classList.remove('menu-open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.setAttribute('aria-label', 'Ouvrir le menu');
+    }
+    function openMenu() {
+        menuBtn.classList.add('active');
+        navList.classList.add('active');
+        overlay.classList.add('active');
+        document.body.classList.add('menu-open');
+        menuBtn.setAttribute('aria-expanded', 'true');
+        menuBtn.setAttribute('aria-label', 'Fermer le menu');
+    }
+
+    if (menuBtn && navList) {
+        menuBtn.addEventListener('click', e => {
+            e.stopPropagation();
+            navList.classList.contains('active') ? closeMenu() : openMenu();
+        });
+    }
+    if (overlay) overlay.addEventListener('click', closeMenu);
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && navList.classList.contains('active')) closeMenu();
+    });
+});
+</script>
+
+</body>
+</html>

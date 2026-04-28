@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../style.css?v=6">
+    <title>Inscription - Ansambli Vatra</title>
+</head>
+<body class="bg-red">
+
+<nav>
+    <a href="index.html" class="logo">ANSAMBLI VATRA</a>
+
+    <button class="menu-toggle" id="mobile-menu" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-nav">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+    </button>
+
+    <ul id="main-nav">
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="history.html">HISTOIRE</a></li>
+        <li><a href="gallery.html">GALERIE</a></li>
+        <li><a href="registration.html">INSCRIPTION</a></li>
+        <li><a href="contact.html">RESERVATION</a></li>
+        <li class="lang-switch">
+            <a href="registration.html" style="font-weight:bold; opacity:1;">FR</a> |
+            <a href="../sq/registration.html">SQ</a>
+        </li>
+    </ul>
+</nav>
+<div class="menu-overlay" id="menu-overlay"></div>
+
+<section class="reservation-section">
+    <div class="container">
+        <h1 class="form-title anim-up">Inscription</h1>
+
+        <form class="booking-form anim-up delay-2">
+            <div class="form-grid">
+
+                <div class="form-group span-2">
+                    <label for="course_type">Type d'inscription</label>
+                    <select id="course_type" name="course_type" class="pro-input" required>
+                        <option value="" disabled selected>Choisissez votre cours</option>
+                        <option value="danse">Cours de Danse Sacrée</option>
+                        <option value="langue">École de Langue Albanaise</option>
+                        <option value="les_deux">Les deux (Danse & Langue)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="firstname">Prénom de l'élève</label>
+                    <input id="firstname" type="text" name="firstname" placeholder="Prénom" required>
+                </div>
+                <div class="form-group">
+                    <label for="lastname">Nom de famille</label>
+                    <input id="lastname" type="text" name="lastname" placeholder="Nom" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="age">Âge de l'élève</label>
+                    <input id="age" type="number" name="age" placeholder="Âge" min="3" max="99" required>
+                </div>
+                <div class="form-group">
+                    <label for="gender">Sexe</label>
+                    <select id="gender" name="gender" required>
+                        <option value="" disabled selected>Choisissez</option>
+                        <option value="M">Masculin</option>
+                        <option value="F">Féminin</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Numéro de téléphone</label>
+                    <input id="phone" type="tel" name="phone" placeholder="+32 ..." required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Adresse email</label>
+                    <input id="email" type="email" name="email" placeholder="email@exemple.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="parent_name">Nom du Parent / Tuteur (si mineur)</label>
+                    <input id="parent_name" type="text" name="parent_name" placeholder="Nom complet">
+                </div>
+                <div class="form-group">
+                    <label for="level">Niveau actuel</label>
+                    <select id="level" name="level" required>
+                        <option value="" disabled selected>Choisissez</option>
+                        <option value="debutant">Débutant</option>
+                        <option value="intermediaire">Intermédiaire</option>
+                        <option value="avance">Avancé / Ancien élève</option>
+                    </select>
+                </div>
+
+                <div class="button-group">
+                    <button type="submit" class="btn-submit-form"><span>Valider l'inscription</span></button>
+                </div>
+
+            </div>
+        </form>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-container">
+        <div class="footer-info">
+            <h3>ANSAMBLI VATRA</h3>
+            <p>Bruxelles, Belgique</p>
+            <p>Email: info@vatra.be</p>
+        </div>
+        <div class="footer-links">
+            <h4>Navigation</h4>
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="history.html">Histoire</a></li>
+                <li><a href="gallery.html">Galerie</a></li>
+                <li><a href="registration.html">Inscription</a></li>
+                <li><a href="contact.html">Réservation</a></li>
+            </ul>
+        </div>
+        <div class="footer-social">
+            <h4>Suivez-nous</h4>
+            <div class="social-icons">
+                <a href="#" aria-label="Facebook">FB</a>
+                <a href="#" aria-label="Instagram">IG</a>
+                <a href="#" aria-label="YouTube">YT</a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 Ansambli Vatra — Tous droits réservés</p>
+        <p>Bruxelles, Belgique</p>
+    </div>
+</footer>
+
+<script>
+// Nav scroll
+let lastScrollY = window.scrollY;
+const nav = document.querySelector('nav');
+window.addEventListener('scroll', () => {
+    if (window.scrollY < 80) nav.classList.remove('nav-hidden');
+    else if (window.scrollY > lastScrollY) nav.classList.add('nav-hidden');
+    else nav.classList.remove('nav-hidden');
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+    lastScrollY = window.scrollY;
+});
+
+// Burger menu
+document.addEventListener('DOMContentLoaded', function() {
+    const menuBtn = document.getElementById('mobile-menu');
+    const navList = document.getElementById('main-nav');
+    const overlay = document.getElementById('menu-overlay');
+
+    function closeMenu() {
+        menuBtn.classList.remove('active');
+        navList.classList.remove('active');
+        overlay.classList.remove('active');
+        document.body.classList.remove('menu-open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.setAttribute('aria-label', 'Ouvrir le menu');
+    }
+    function openMenu() {
+        menuBtn.classList.add('active');
+        navList.classList.add('active');
+        overlay.classList.add('active');
+        document.body.classList.add('menu-open');
+        menuBtn.setAttribute('aria-expanded', 'true');
+        menuBtn.setAttribute('aria-label', 'Fermer le menu');
+    }
+
+    if (menuBtn && navList) {
+        menuBtn.addEventListener('click', e => {
+            e.stopPropagation();
+            navList.classList.contains('active') ? closeMenu() : openMenu();
+        });
+    }
+    if (overlay) overlay.addEventListener('click', closeMenu);
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && navList.classList.contains('active')) closeMenu();
+    });
+});
+</script>
+
+</body>
+</html>

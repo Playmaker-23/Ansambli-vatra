@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../style.css?v=6">
+    <title>Rezervimi - Ansambli Vatra</title>
+</head>
+<body class="bg-red">
+
+<nav>
+    <a href="index.html" class="logo">ANSAMBLI VATRA</a>
+
+    <button class="menu-toggle" id="mobile-menu" aria-label="Hap menynë" aria-expanded="false" aria-controls="main-nav">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+    </button>
+
+    <ul id="main-nav">
+        <li><a href="index.html">KRYEFAQJA</a></li>
+        <li><a href="history.html">HISTORIA</a></li>
+        <li><a href="gallery.html">GALERIA</a></li>
+        <li><a href="registration.html">REGJISTRIMI</a></li>
+        <li><a href="contact.html">REZERVIMI</a></li>
+        <li class="lang-switch">
+            <a href="../fr/contact.html">FR</a> |
+            <a href="contact.html" style="font-weight:bold; opacity:1;">SQ</a>
+        </li>
+    </ul>
+</nav>
+<div class="menu-overlay" id="menu-overlay"></div>
+
+<section class="reservation-section">
+    <div class="container">
+        <h1 class="form-title anim-up">Rezervimi</h1>
+
+        <form class="booking-form anim-up delay-2">
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="firstname">Emri</label>
+                    <input id="firstname" type="text" name="firstname" placeholder="Emri" required>
+                </div>
+                <div class="form-group">
+                    <label for="lastname">Mbiemri</label>
+                    <input id="lastname" type="text" name="lastname" placeholder="Mbiemri" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Adresa</label>
+                    <input id="address" type="text" name="address" placeholder="Rruga, numri" required>
+                </div>
+                <div class="form-group">
+                    <label for="city">Qyteti</label>
+                    <input id="city" type="text" name="city" placeholder="Qyteti" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="origin_groom">Origjina e dhëndrit</label>
+                    <input id="origin_groom" type="text" name="origin_groom" placeholder="Krahina / Qyteti">
+                </div>
+                <div class="form-group">
+                    <label for="origin_bride">Origjina e nuses</label>
+                    <input id="origin_bride" type="text" name="origin_bride" placeholder="Krahina / Qyteti">
+                </div>
+
+                <div class="form-group">
+                    <label for="contact_person">Personi i kontaktit</label>
+                    <input id="contact_person" type="text" name="contact_person" placeholder="Emri i plotë" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Numri i telefonit</label>
+                    <input id="phone" type="tel" name="phone" placeholder="+32 ..." required>
+                </div>
+
+                <div class="form-group">
+                    <label for="dj_name">Emri i DJ-së</label>
+                    <input id="dj_name" type="text" name="dj_name" placeholder="Emri i DJ-së">
+                </div>
+                <div class="form-group">
+                    <label for="wedding_address">Adresa e dasmës</label>
+                    <input id="wedding_address" type="text" name="wedding_address" placeholder="Salla, adresa e plotë" required>
+                </div>
+
+                <div class="form-group-row">
+                    <div class="form-group">
+                        <label for="wedding_date">Data e dasmës</label>
+                        <input id="wedding_date" type="date" name="wedding_date" class="pro-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="wedding_time">Ora e shfaqjes (Vallëzim)</label>
+                        <input id="wedding_time" type="time" name="wedding_time" class="pro-input" required>
+                    </div>
+                </div>
+
+                <div class="form-group span-2">
+                    <label for="dance_planned">Vallëzim i nuserisë i parashikuar?</label>
+                    <select id="dance_planned" name="dance_planned" required>
+                        <option value="" disabled selected>Zgjidhni</option>
+                        <option value="oui">Po</option>
+                        <option value="non">Jo</option>
+                    </select>
+                </div>
+
+                <div class="button-group">
+                    <button type="submit" class="btn-submit-form"><span>Dërgo kërkesën</span></button>
+                </div>
+
+            </div>
+        </form>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-container">
+        <div class="footer-info">
+            <h3>ANSAMBLI VATRA</h3>
+            <p>Bruksel, Belgjikë</p>
+            <p>Email: info@vatra.be</p>
+        </div>
+        <div class="footer-links">
+            <h4>Navigimi</h4>
+            <ul>
+                <li><a href="index.html">Kryefaqja</a></li>
+                <li><a href="history.html">Historia</a></li>
+                <li><a href="gallery.html">Galeria</a></li>
+                <li><a href="registration.html">Regjistrimi</a></li>
+                <li><a href="contact.html">Rezervimi</a></li>
+            </ul>
+        </div>
+        <div class="footer-social">
+            <h4>Na ndiqni</h4>
+            <div class="social-icons">
+                <a href="#" aria-label="Facebook">FB</a>
+                <a href="#" aria-label="Instagram">IG</a>
+                <a href="#" aria-label="YouTube">YT</a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 Ansambli Vatra — Të gjitha të drejtat e rezervuara</p>
+        <p>Bruksel, Belgjikë</p>
+    </div>
+</footer>
+
+<script>
+let lastScrollY = window.scrollY;
+const nav = document.querySelector('nav');
+window.addEventListener('scroll', () => {
+    if (window.scrollY < 80) nav.classList.remove('nav-hidden');
+    else if (window.scrollY > lastScrollY) nav.classList.add('nav-hidden');
+    else nav.classList.remove('nav-hidden');
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+    lastScrollY = window.scrollY;
+});
+
+document.addEventListener('DOMContentLoaded', function() {
+    const menuBtn = document.getElementById('mobile-menu');
+    const navList = document.getElementById('main-nav');
+    const overlay = document.getElementById('menu-overlay');
+
+    function closeMenu() {
+        menuBtn.classList.remove('active');
+        navList.classList.remove('active');
+        overlay.classList.remove('active');
+        document.body.classList.remove('menu-open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.setAttribute('aria-label', 'Hap menynë');
+    }
+    function openMenu() {
+        menuBtn.classList.add('active');
+        navList.classList.add('active');
+        overlay.classList.add('active');
+        document.body.classList.add('menu-open');
+        menuBtn.setAttribute('aria-expanded', 'true');
+        menuBtn.setAttribute('aria-label', 'Mbyll menynë');
+    }
+
+    if (menuBtn && navList) {
+        menuBtn.addEventListener('click', e => {
+            e.stopPropagation();
+            navList.classList.contains('active') ? closeMenu() : openMenu();
+        });
+    }
+    if (overlay) overlay.addEventListener('click', closeMenu);
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && navList.classList.contains('active')) closeMenu();
+    });
+});
+</script>
+
+</body>
+</html>
